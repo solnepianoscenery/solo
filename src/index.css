@@ -2,9 +2,11 @@
 
 @theme {
   --font-serif: "Cormorant Garamond", "Noto Serif JP", serif;
-  --color-solne-dark: #202D46;
-  --color-solne-gold: #DB9D64;
-  --color-solne-light: #F6F3F5;
+  --color-solne-dark: #1B273B;
+  --color-solne-blue: #4E6E96;
+  --color-solne-gold: #D49B54;
+  --color-solne-gold-text: #9E682B;
+  --color-solne-light: #FAF8F4;
 }
 
 @layer utilities {
@@ -22,6 +24,13 @@
   .animate-swipe-left {
     animation: swipe-left 2s ease-in-out infinite;
   }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 html {
@@ -33,4 +42,15 @@ body {
   color: var(--color-solne-dark);
   font-family: var(--font-serif);
   overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

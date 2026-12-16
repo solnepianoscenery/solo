@@ -211,12 +211,12 @@ function ActionIcon({ icon }: { icon?: string }) {
 function NewsCard({ item }: { item: NewsItem; key?: string | number }) {
   return (
     <div 
-      className="group flex flex-col md:flex-row gap-2 md:gap-12 border-b border-solne-gold/10 pb-4 transition-all duration-500 hover:border-solne-gold/40"
+      className="group flex flex-col md:flex-row gap-2 md:gap-12 border-b border-solne-gold/15 pb-4 transition-colors duration-200 hover:border-solne-gold/45"
     >
-      <time className="text-solne-gold tracking-widest shrink-0 w-32 font-light text-sm md:text-base">
+      <time className="text-solne-gold-text tracking-widest shrink-0 w-32 font-medium tabular-nums text-sm md:text-base">
         {item.date}
       </time>
-      <div className="flex-1 text-solne-dark/70 group-hover:text-solne-dark transition-all duration-300">
+      <div className="flex-1 text-solne-dark/75 group-hover:text-solne-dark transition-colors duration-200">
         <p className="leading-relaxed tracking-wider font-light text-sm md:text-base mb-2">
           {item.content}
         </p>
@@ -228,10 +228,10 @@ function NewsCard({ item }: { item: NewsItem; key?: string | number }) {
                 href={act.href}
                 target={act.href.startsWith('http') ? '_blank' : undefined}
                 rel={act.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className={`inline-flex items-center gap-1.5 text-[10px] md:text-xs tracking-widest px-3 py-1 rounded-full transition-all ${
+                className={`inline-flex items-center gap-1.5 text-xs tracking-widest px-3.5 py-1.5 rounded-full transition-colors duration-200 whitespace-nowrap ${
                   act.primary
-                    ? 'text-white bg-solne-gold border border-solne-gold hover:bg-solne-gold/80 shadow-sm'
-                    : 'text-solne-gold border border-solne-gold/30 hover:bg-solne-gold hover:text-white'
+                    ? 'text-white bg-solne-dark border border-solne-dark hover:bg-solne-gold hover:border-solne-gold shadow-sm'
+                    : 'text-solne-gold-text border border-solne-gold/35 hover:bg-solne-gold hover:text-white hover:border-solne-gold'
                 }`}
               >
                 <ActionIcon icon={act.icon} />
