@@ -5,6 +5,7 @@ import heroPanoramaMobile from './assets/images/solne_hero_panorama_mobile_17974
 import togasumiBgPc from './assets/images/togasumi_bg_pc_1789603753279.jpg';
 import togasumiBgMobile from './assets/images/togasumi_mobile_sky_1789702398089.jpg';
 import solneLogoOnly from './assets/images/solne_logo_only.png';
+import solneCharTop from './assets/images/solne_char_top.png';
 import { Section } from './components/Section';
 import { NewsSection } from './components/NewsSection';
 import { StreamingSection } from './components/StreamingSection';
@@ -16,7 +17,6 @@ import ReactGA from 'react-ga4';
 
 // Uploaded character & illustration constants
 const ABOUT_ILLUST_URL = 'https://i.imgur.com/LqjTi4M.png';
-const CHAR_URL = 'https://i.imgur.com/Ee53ClW.png';
 const TUNECORE_ARTIST_URL = 'https://www.tunecore.co.jp/artists?id=1153501';
 
 // New Song: 遠霞 (Togasumi)
@@ -75,7 +75,7 @@ export default function App() {
           </div>
 
           <img
-            src={CHAR_URL}
+            src={solneCharTop}
             alt="Solne Character"
             referrerPolicy="no-referrer"
             className="h-16 sm:h-20 md:h-40 lg:h-48 object-contain drop-shadow-xl opacity-85 transition-all duration-300 group-hover:opacity-100 group-hover:scale-[1.03] origin-bottom-left"
@@ -744,9 +744,45 @@ export default function App() {
             </h2>
 
             <ScrollCarousel>
-              {/* Sheet Music Card: 夏灯花火 */}
+              {/* Sheet Music Card: 遠霞 */}
               <a
                 id="sheet-latest"
+                href="https://mucome.net/work?id=167336"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group shrink-0 w-[78vw] sm:w-[300px] md:w-auto snap-start flex flex-col bg-white/80 backdrop-blur-md border border-solne-dark/8 rounded-[24px] overflow-hidden shadow-[0_12px_36px_rgba(27,39,59,0.05)] transition-all duration-300 hover:shadow-[0_18px_44px_rgba(78,110,150,0.16)] hover:-translate-y-1.5"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-solne-dark/5">
+                  <img
+                    src={TOGASUMI_THUMBNAIL}
+                    alt="遠霞 楽譜"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-solne-dark/10 group-hover:bg-solne-dark/25 transition-colors duration-300 flex items-center justify-center">
+                    <div className="w-12 h-12 bg-white/95 rounded-full flex items-center justify-center text-solne-dark shadow-lg transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200">
+                      <FileText className="w-5 h-5" strokeWidth={1.5} />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 md:p-7 flex flex-col items-center text-center">
+                  <span className="text-[11px] tracking-[0.16em] text-solne-gold-text font-medium mb-2">
+                    Piano Solo Sheet · 好評発売中
+                  </span>
+                  <h3 className="text-base md:text-lg tracking-[0.15em] text-solne-dark font-medium">遠霞</h3>
+                  <p className="text-xs tracking-widest text-solne-dark/55 mt-1.5 mb-4 font-light italic">
+                    Togasumi - Night of Longing
+                  </p>
+                  <div className="w-6 h-[1px] bg-solne-gold/35 mb-4 hidden md:block"></div>
+                  <span className="text-xs tracking-widest text-solne-dark/65 group-hover:text-solne-gold-text transition-colors flex items-center gap-2 whitespace-nowrap">
+                    <FileText className="w-3.5 h-3.5" /> mucomeで購入 <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Sheet Music Card: 夏灯花火 */}
+              <a
                 href="https://mucome.net/work?id=164509"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -768,7 +804,7 @@ export default function App() {
 
                 <div className="p-6 md:p-7 flex flex-col items-center text-center">
                   <span className="text-[11px] tracking-[0.16em] text-solne-gold-text font-medium mb-2">
-                    Piano Solo Sheet · 好評発売中
+                    Piano Solo Sheet
                   </span>
                   <h3 className="text-base md:text-lg tracking-[0.15em] text-solne-dark font-medium">夏灯花火</h3>
                   <p className="text-xs tracking-widest text-solne-dark/55 mt-1.5 mb-4 font-light italic">
